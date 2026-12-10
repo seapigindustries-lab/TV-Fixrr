@@ -32,9 +32,13 @@ const step = (s, open, w) => `
     </details>
   </li>`;
 
+const badge = w => w.verified
+  ? '<span class="badge ok" title="Menu paths confirmed against a real set">✓ verified</span>'
+  : '<span class="badge vet" title="Menu paths researched but not confirmed against a real set">⚠ needs vetting</span>';
+
 const card = (w, open) => `
   <details class="family" ${open} id="${[w.brand, w.family, w.year].join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}">
-    <summary class="family">${esc(w.family)}${w.year ? ' ' + esc(w.year) : ''} · ${w.models.length} models</summary>
+    <summary class="family">${esc(w.family)}${w.year ? ' ' + esc(w.year) : ''} · ${w.models.length} models ${badge(w)}</summary>
     <div class="family-body">
       <details class="models-group" ${open}>
         <summary class="models-summary">Models</summary>
@@ -45,7 +49,8 @@ const card = (w, open) => `
   </details>`;
 
 function render(list) {
-  count.textContent = `${list.length} walkthrough${list.length === 1 ? '' : 's'}`;
+  const vet = list.filter(w => !w.verified).length;
+  count.textContent = `${list.length} walkthrough${list.length === 1 ? '' : 's'}` + (vet ? ` · ⚠ ${vet} need vetting` : '');
   const open = list.length === 1 ? ' open' : ''; // exact find → expand fully
   const groups = {};
   list.forEach(w => (groups[w.brand] ??= []).push(w));

@@ -36,3 +36,7 @@ footer { color: #999; font-size: .8rem; margin: 2rem 0 1rem; }
 .report:hover { text-decoration: underline; }
 .add-tv { display: inline-block; margin-top: .4rem; font-size: .85rem; color: #0a7d2c; text-decoration: none; }
 .add-tv:hover { text-decoration: underline; }
+.badge { display: inline-block; margin-left: .4rem; padding: .1rem .5rem; border-radius: 999px; font-size: .68rem; font-weight: 600; letter-spacing: .02em; vertical-align: middle; white-space: nowrap; }
+.badge.vet { background: #fff4e5; color: #8a5200; border: 1px solid #f0c98a; }
+.badge.ok { background: #e8f6ec; color: #14682f; border: 1px solid #a8d9b8; }
+.legend { font-size: .8rem; color: #666; margin: .5rem 0 0; }

@@ -1,26 +1,14 @@
-# TV Fixrr
+# Tv-Fixrr workspace
 
-Static site: searchable TV setup walkthroughs, keyed by brand and model family.
+Repo root holds two related but separate projects:
 
-## Run
+- **`tv-fixrr/`** — TV Fixrr proper: the static site with brand/model TV setup walkthroughs. See its README. Site lives at [seapigindustries-lab/TV-Fixrr](https://github.com/seapigindustries-lab/TV-Fixrr).
+- **`local-tvs/`** — the household project: what's actually plugged into this network, and the notes/checklists for removing ads, tracking, and clutter from it. Private-in-spirit; don't publish network details from here.
 
-Open `index.html` directly, or serve the folder:
+## Run the site
+
+Open `tv-fixrr/index.html` directly, or:
 
 ```
-npx serve .
+npx serve tv-fixrr
 ```
-
-## Add content
-
-Edit `data.js`:
-
-- `walkthroughs` — one entry per model family: `brand`, `family`, `year`, `verified` (flip to `true` when checked against a real set), `models[]`, and `steps[]` with `symptom`, `title`, `menu` path, `setting`, and target `value`.
-- `modelFinders` — per-brand menu paths for locating the model number.
-
-## Search
-
-Matches any text (brand, family, model numbers, step content) — so "motion blur" surfaces the walkthroughs covering that symptom.
-
-## Note
-
-Current entries are sample data. Verify menu paths and values against real sets before publishing.
