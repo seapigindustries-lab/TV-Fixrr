@@ -1,11 +1,11 @@
 const BRAND_COLORS = {
-  Samsung: '#1428A0', LG: '#A50034', Sony: '#000000', TCL: '#E60012',
-  Hisense: '#00A651', Vizio: '#00A9E0', Panasonic: '#004BB2',
-  Philips: '#0B5ED7', Toshiba: '#E4002B', Sharp: '#E8102E',
+  Samsung: 'var(--brand-samsung)', LG: 'var(--brand-lg)', Sony: 'var(--brand-sony)', TCL: 'var(--brand-tcl)',
+  Hisense: 'var(--brand-hisense)', Vizio: 'var(--brand-vizio)', Panasonic: 'var(--brand-panasonic)',
+  Philips: 'var(--brand-philips)', Toshiba: 'var(--brand-toshiba)', Sharp: 'var(--brand-sharp)',
 };
 
 const logo = brand => `
-  <span class="logo" style="background:${BRAND_COLORS[brand] || '#666'}">${esc(brand[0])}</span>`;
+  <span class="logo" style="background:${BRAND_COLORS[brand] || 'var(--color-muted)'}">${esc(brand[0])}</span>`;
 
 const q = document.getElementById('search');
 const results = document.getElementById('results');
@@ -27,18 +27,18 @@ const step = (s, open, w) => `
       <div class="step-body">
         <code>${esc(s.menu)}</code>
         <div class="value">${esc(s.setting)}: <b>${esc(s.value)}</b></div>
-        <a class="report" href="https://github.com/seapigindustries-lab/TV-Fixrr/issues/new?template=report.yml&title=${encodeURIComponent(`[Report] ${w.brand} ${w.family} — ${s.title}`)}&body=${encodeURIComponent(`**Brand:** ${w.brand}\n**Family:** ${w.family}\n**Step:** ${s.title}\n**Current menu path:** ${s.menu}\n**Current setting:** ${s.setting} → ${s.value}\n\n**What's wrong?**\n\n\n\n**Corrected steps (optional):**\n1. \n2. \n\n**Success rating (1-5, 5 = fully fixed my issue):** `)}" target="_blank" rel="noopener">↩ Report incorrect instructions</a>
+        <a class="report" href="https://github.com/seapigindustries-lab/TV-Fixrr/issues/new?template=report.yml&title=${encodeURIComponent(`[Report] ${w.brand} ${w.family} — ${s.title}`)}&body=${encodeURIComponent(`**Brand:** ${w.brand}\n**Family:** ${w.family}\n**Step:** ${s.title}\n**Current menu path:** ${s.menu}\n**Current setting:** ${s.setting} → ${s.value}\n\n**What's wrong?**\n\n\n\n**Corrected steps (optional):**\n1. \n2. \n\n**Success rating (1-5, 5 = fully fixed my issue):** `)}" target="_blank" rel="noopener">Report incorrect instructions</a>
       </div>
     </details>
   </li>`;
 
 const badge = w => w.verified
-  ? '<span class="badge ok" title="Menu paths confirmed against a real set">✓ verified</span>'
-  : '<span class="badge vet" title="Menu paths researched but not confirmed against a real set">⚠ needs vetting</span>';
+  ? '<span class="badge ok" title="Menu paths confirmed against a real set">Verified</span>'
+  : '<span class="badge vet" title="Menu paths researched but not confirmed against a real set">Needs vetting</span>';
 
 const card = (w, open) => `
   <details class="family" ${open} id="${[w.brand, w.family, w.year].join('-').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}">
-    <summary class="family">${esc(w.family)}${w.year ? ' ' + esc(w.year) : ''} · ${w.models.length} models ${badge(w)}</summary>
+    <summary class="family"><span class="family-name">${esc(w.family)}</span>${w.year ? `<span class="meta-chip">${esc(w.year)}</span>` : ''}<span class="meta-chip">${w.models.length} models</span>${badge(w)}</summary>
     <div class="family-body">
       <details class="models-group" ${open}>
         <summary class="models-summary">Models</summary>
@@ -50,7 +50,7 @@ const card = (w, open) => `
 
 function render(list) {
   const vet = list.filter(w => !w.verified).length;
-  count.textContent = `${list.length} walkthrough${list.length === 1 ? '' : 's'}` + (vet ? ` · ⚠ ${vet} need vetting` : '');
+  count.textContent = `${list.length} walkthrough${list.length === 1 ? '' : 's'}` + (vet ? `, ${vet} need vetting` : '');
   const open = list.length === 1 ? ' open' : ''; // exact find → expand fully
   const groups = {};
   list.forEach(w => (groups[w.brand] ??= []).push(w));
