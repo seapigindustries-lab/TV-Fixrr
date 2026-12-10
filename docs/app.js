@@ -4,8 +4,15 @@ const BRAND_COLORS = {
   Philips: 'var(--brand-philips)', Toshiba: 'var(--brand-toshiba)', Sharp: 'var(--brand-sharp)',
 };
 
-const logo = brand => `
-  <span class="logo" style="background:${BRAND_COLORS[brand] || 'var(--color-muted)'}">${esc(brand[0])}</span>`;
+const BRAND_ICONS = {
+  Samsung: 'favicons/samsung.png', LG: 'favicons/lg.ico', Sony: 'favicons/sony.ico', TCL: 'favicons/tcl.png',
+  Hisense: 'favicons/hisense.ico', Vizio: 'favicons/vizio.png', Panasonic: 'favicons/panasonic.ico',
+  Toshiba: 'favicons/toshiba.ico', Sharp: 'favicons/sharp.ico',
+};
+
+const logo = brand => BRAND_ICONS[brand]
+  ? `<span class="logo"><img src="${BRAND_ICONS[brand]}" alt=""></span>`
+  : `<span class="logo" style="background:${BRAND_COLORS[brand] || 'var(--color-muted)'}">${esc(brand[0])}</span>`;
 
 const q = document.getElementById('search');
 const results = document.getElementById('results');
